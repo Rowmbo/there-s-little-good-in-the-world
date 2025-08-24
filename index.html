@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Gardener’s Proof</title>
+  <meta name="description" content="A sad, motivational short story about a gardener, the world’s bad, and remembering the good." />
+
+  <style>
+    /* ------ Base & Theme ------ */
+    :root{
+      --bg: #0f1115;
+      --card: #161a22;
+      --text: #e8ecf1;
+      --muted: #b5c0cc;
+      --accent: #7bd389;
+      --accent-2: #89b6ff;
+      --ring: rgba(137, 182, 255, .45);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root{
+        --bg: #f6f8fb;
+        --card: #ffffff;
+        --text: #1e2430;
+        --muted: #536079;
+        --accent: #2f9e44;
+        --accent-2: #3b82f6;
+        --ring: rgba(59,130,246,.35);
+        --shadow: 0 10px 30px rgba(0,0,0,.08);
+      }
+    }
+    * { box-sizing: border-box }
+    html, body { height: 100% }
+    body{
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(123, 211, 137,.12), transparent 60%),
+        radial-gradient(800px 400px at 120% 10%, rgba(137,182,255,.12), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg));
+    }
+    a { color: inherit }
+
+    /* ------ Layout ------ */
+    .wrap{
+      min-height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    header{
+      padding: 28px 20px 0;
+    }
+    .site-title{
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      letter-spacing: .3px;
+      color: var(--muted);
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+    .leaf{
+      width: 18px; height: 18px; flex: none; opacity:.8
+    }
+
+    main{
+      display: grid;
+      place-items: center;
+      padding: 28px 16px 56px;
+    }
+    .card{
+      width: 100%;
+      max-width: 980px;
+      background: color-mix(in oklab, var(--card), transparent 0%);
+      border: 1px solid color-mix(in oklab, var(--text), transparent 88%);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: clip;
+      animation: rise .8s ease-out both;
+    }
+    @keyframes rise {
+      from { transform: translateY(6px); opacity: 0 }
+      to   { transform: translateY(0);   opacity: 1 }
+    }
+
+    /* ------ Hero ------ */
+    .hero{
+      padding: 28px 28px 0;
+      display: grid;
+      gap: 6px;
+      background:
+        radial-gradient(640px 160px at 40% 0%, rgba(123,211,137,.10), transparent 60%),
+        radial-gradient(500px 140px at 80% -10%, rgba(137,182,255,.12), transparent 60%);
+    }
+    h1{
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: .2px;
+      line-height: 1.1;
+      font-size: clamp(28px, 4.5vw, 44px);
+    }
+    .subtitle{
+      margin: 6px 0 18px;
+      color: var(--muted);
+      font-size: clamp(14px, 2.2vw, 16px);
+    }
+
+    /* ------ Story ------ */
+    .story{
+      padding: 0 28px 24px;
+    }
+    .prose{
+      font-size: clamp(17px, 2.2vw, 20px);
+      line-height: 1.8;
+      letter-spacing: .2px;
+      margin: 0;
+    }
+    .prose p{ margin: 16px 0 }
+    .pull{
+      margin: 20px auto;
+      padding: 14px 18px;
+      border-left: 4px solid var(--accent-2);
+      background: color-mix(in oklab, var(--accent-2), transparent 94%);
+      border-radius: 8px;
+      font-style: italic;
+    }
+
+    /* ------ Actions ------ */
+    .actions{
+      display: flex;
+      gap: 10px;
+      padding: 0 28px 28px;
+      flex-wrap: wrap;
+    }
+    button{
+      appearance: none;
+      border: 1px solid color-mix(in oklab, var(--text), transparent 82%);
+      background: linear-gradient(180deg, color-mix(in oklab, var(--card), #fff 4%), var(--card));
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font: inherit;
+      cursor: pointer;
+      transition: transform .06s ease, box-shadow .2s ease, border-color .2s ease;
+      box-shadow: 0 6px 16px rgba(0,0,0,.08);
+    }
+    button:is(:hover,:focus-visible){
+      transform: translateY(-1px);
+      border-color: var(--ring);
+      box-shadow: 0 10px 24px var(--ring);
+      outline: none;
+    }
+    button.primary{
+      border-color: color-mix(in oklab, var(--accent), transparent 40%);
+    }
+
+    /* ------ Footer ------ */
+    footer{
+      padding: 26px 20px 32px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    /* ------ Readability on very narrow screens ------ */
+    @media (max-width: 420px) {
+      .hero, .story, .actions { padding-left: 18px; padding-right: 18px }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="site-title" aria-label="Site">
+        <!-- Inline leafy icon -->
+        <svg class="leaf" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20.5 3.5c-7 1-12.5 6.5-14 13.5 6-2.5 12.5-4 14-13.5Z" stroke="currentColor" stroke-width="1.5" />
+          <path d="M6 18c4-5 8-7 13-9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        The Gardener’s Proof
+      </div>
+    </header>
+
+    <main>
+      <article class="card" aria-labelledby="title">
+        <section class="hero">
+          <h1 id="title">The Gardener’s Proof</h1>
+          <p class="subtitle">A sad, hopeful reminder: we talk about what’s broken and miss what’s blooming.</p>
+        </section>
+
+        <section class="story">
+          <div class="prose" id="story">
+            <p>The gardener rose every morning before the sun. His hands were worn, the soil had long since stained the lines of his palms, and his back ached from years of bending over the earth.</p>
+
+            <p>The village around him always seemed to speak of what was broken: the crumbling houses, the unfair weather, the shortage of food. People sighed when they walked past his garden, muttering that the flowers would die anyway, that storms always came, that beauty never lasted.</p>
+
+            <p>And in truth, sometimes his garden did suffer. Rain drowned the lilies, frost bit the roses, and the weeds fought for space as if they owned it. The gardener often stood there in silence, staring at the damage, his heart heavy with the same sadness the villagers carried.</p>
+
+            <p>But then—his eyes would fall on a single bloom that survived. A sunflower that lifted its head defiantly toward the grey sky. A violet that dared to remain purple against the frost. A tree that still bore fruit, even though its branches trembled in the wind.</p>
+
+            <p class="pull">And each time, the gardener would kneel and tend to them. He whispered to them like they were old friends: <strong><em>“You are proof enough.”</em></strong></p>
+
+            <p>The people of the village never noticed. They walked past, still complaining of everything that was lost. They never saw that the reason they had shade in summer or fruit in winter was because of his quiet care.</p>
+
+            <p>But the gardener knew. He knew the storms would always come, and the weeds would always grow, but he also knew that life, stubborn and beautiful, would always find a way to keep going.</p>
+
+            <p>And in his heart, he carried a truth the villagers had forgotten: the world will always have its ruins—but even in ruins, flowers grow.</p>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button class="primary" id="copyBtn" aria-label="Copy story text">Copy story</button>
+          <button id="printBtn" aria-label="Print this page">Print</button>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      © <span id="year"></span>—Keep tending the good you have.
+    </footer>
+  </div>
+
+  <script>
+    // Copy story text
+    const copyBtn = document.getElementById('copyBtn');
+    copyBtn.addEventListener('click', async () => {
+      const text = document.getElementById('story').innerText.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = 'Copied ✓';
+        setTimeout(()=> copyBtn.textContent = 'Copy story', 1600);
+      } catch {
+        copyBtn.textContent = 'Press Ctrl/Cmd+C to copy';
+        setTimeout(()=> copyBtn.textContent = 'Copy story', 2000);
+      }
+    });
+
+    // Print
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
